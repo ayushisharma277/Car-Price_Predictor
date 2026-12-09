@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Car Price Predictor</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header class="header">
+
+            <div class="logo">
+                🚗
+            </div>
+
+            <div>
+                <h1>Car Price Predictor</h1>
+                <p>
+                    Predict your car's estimated selling price
+                    using Machine Learning
+                </p>
+            </div>
+
+        </header>
+
+
+        <!-- Prediction Card -->
+        <main class="card">
+
+            <h2>Enter Car Details</h2>
+
+            <p class="subtitle">
+                Enter the information about your car below.
+            </p>
+
+
+            <!-- Prediction Form -->
+            <form action="/predict" method="POST">
+
+                <div class="form-grid">
+
+
+                    <!-- Company -->
+                    <div class="input-group">
+
+                        <label for="company">
+                            Car Company
+                        </label>
+
+                        <input
+                            type="text"
+                            id="company"
+                            name="company"
+                            placeholder="e.g. Maruti"
+                            required>
+
+                    </div>
+
+
+                    <!-- Year -->
+                    <div class="input-group">
+
+                        <label for="year">
+                            Manufacturing Year
+                        </label>
+
+                        <input
+                            type="number"
+                            id="year"
+                            name="year"
+                            placeholder="e.g. 2020"
+                            min="1990"
+                            max="2026"
+                            required>
+
+                    </div>
+
+
+                    <!-- KM Driven -->
+                    <div class="input-group">
+
+                        <label for="km_driven">
+                            Kilometers Driven
+                        </label>
+
+                        <input
+                            type="number"
+                            id="km_driven"
+                            name="km_driven"
+                            placeholder="e.g. 45000"
+                            min="0"
+                            required>
+
+                    </div>
+
+
+                    <!-- Fuel -->
+                    <div class="input-group">
+
+                        <label for="fuel">
+                            Fuel Type
+                        </label>
+
+                        <select
+                            id="fuel"
+                            name="fuel"
+                            required>
+
+                            <option value="">
+                                Select Fuel Type
+                            </option>
+
+                            <option value="Petrol">
+                                Petrol
+                            </option>
+
+                            <option value="Diesel">
+                                Diesel
+                            </option>
+
+                            <option value="CNG">
+                                CNG
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Seller Type -->
+                    <div class="input-group">
+
+                        <label for="seller_type">
+                            Seller Type
+                        </label>
+
+                        <select
+                            id="seller_type"
+                            name="seller_type"
+                            required>
+
+                            <option value="">
+                                Select Seller Type
+                            </option>
+
+                            <option value="Dealer">
+                                Dealer
+                            </option>
+
+                            <option value="Individual">
+                                Individual
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Transmission -->
+                    <div class="input-group">
+
+                        <label for="transmission">
+                            Transmission
+                        </label>
+
+                        <select
+                            id="transmission"
+                            name="transmission"
+                            required>
+
+                            <option value="">
+                                Select Transmission
+                            </option>
+
+                            <option value="Manual">
+                                Manual
+                            </option>
+
+                            <option value="Automatic">
+                                Automatic
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Owner -->
+                    <div class="input-group">
+
+                        <label for="owner">
+                            Previous Owners
+                        </label>
+
+                        <select
+                            id="owner"
+                            name="owner"
+                            required>
+
+                            <option value="">
+                                Select Owner Count
+                            </option>
+
+                            <option value="0">
+                                First Owner
+                            </option>
+
+                            <option value="1">
+                                Second Owner
+                            </option>
+
+                            <option value="2">
+                                Third Owner
+                            </option>
+
+                            <option value="3">
+                                Fourth & Above Owner
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Button -->
+                <button type="submit">
+                    🚗 Predict Car Price
+                </button>
+
+            </form>
+
+
+            <!-- Prediction Result -->
+            {% if prediction is defined %}
+
+            <div class="result">
+
+                <div class="result-icon">
+                    💰
+                </div>
+
+                <h3>
+                    Estimated Car Price
+                </h3>
+
+                <div class="price">
+                    ₹ {{ prediction }}
+                </div>
+
+                <p>
+                    This price is estimated using your trained
+                    Machine Learning model.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </main>
+
+
+        <!-- Footer -->
+        <footer>
+
+            <p>
+                Built with ❤️ using Python • Machine Learning • Flask
+            </p>
+
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
+
+
+
